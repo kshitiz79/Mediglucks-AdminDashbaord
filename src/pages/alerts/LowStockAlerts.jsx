@@ -30,7 +30,8 @@ import {
   ExternalLink,
   Zap,
   Target,
-  TrendingUp
+  TrendingUp,
+  Settings2
 } from 'lucide-react';
 
 const LowStockAlerts = () => {
@@ -571,7 +572,7 @@ const LowStockAlerts = () => {
                       Email Supplier
                     </button>
                     <button className="inline-flex items-center px-3 py-1 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm">
-                      <Settings className="w-3 h-3 mr-1" />
+                      <Settings2 className="w-3 h-3 mr-1" />
                       Adjust Threshold
                     </button>
                   </div>

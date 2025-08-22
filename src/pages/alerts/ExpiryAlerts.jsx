@@ -32,7 +32,8 @@ import {
   FileText,
   Truck,
   Phone,
-  Building
+  Building,
+  TruckElectric
 } from 'lucide-react';
 
 const ExpiryAlerts = () => {
@@ -563,7 +564,7 @@ const ExpiryAlerts = () => {
                     </div>
                     <div className="flex items-center space-x-1">
                       <Tag className="w-3 h-3" />
-                      <span>{alert.category} > {alert.subCategory}</span>
+                      <span>{alert.category} , {alert.subCategory}</span>
                     </div>
                   </div>
                   
@@ -576,12 +577,12 @@ const ExpiryAlerts = () => {
                     )}
                     {alert.canReturn && (
                       <button className="inline-flex items-center px-3 py-1 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm">
-                        <Truck className="w-3 h-3 mr-1" />
+                        <TruckElectric className="w-3 h-3 mr-1" />
                         Return to Supplier
                       </button>
                     )}
                     <button className="inline-flex items-center px-3 py-1 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm">
-                      <Mail className="w-3 h-3 mr-1" />
+                      <Mail className="w-3 h-3 mr-1"/>
                       Contact Supplier
                     </button>
                     <button className="inline-flex items-center px-3 py-1 border border-red-200 text-red-700 rounded-lg hover:bg-red-50 transition-colors text-sm">

@@ -35,7 +35,8 @@ import {
   Truck,
   Bell,
   Mail,
-  MessageSquare
+  MessageSquare,
+  Settings
 } from 'lucide-react';
 
 // Import reusable components
