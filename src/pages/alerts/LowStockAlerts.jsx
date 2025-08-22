@@ -558,7 +558,7 @@ const LowStockAlerts = () => {
                     </div>
                     <div className="flex items-center space-x-1">
                       <Tag className="w-3 h-3" />
-                      <span>{alert.category} > {alert.subCategory}</span>
+                      <span>{alert.category} , {alert.subCategory}</span>
                     </div>
                   </div>
                   

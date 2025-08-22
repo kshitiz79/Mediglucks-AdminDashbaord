@@ -36,29 +36,29 @@ import {
   Bell,
   Mail,
   MessageSquare,
+  Plus,
   Settings
 } from 'lucide-react';
-
-// Import reusable components
-import {
-  MetricsGrid,
-  StatusBadge,
-  ActionButton,
-  LoadingState
-} from '../components/common';
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [selectedPeriod, setSelectedPeriod] = useState('7days');
   const [refreshing, setRefreshing] = useState(false);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Update time every minute
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Simulate loading
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 1200);
     return () => clearTimeout(timer);
   }, []);
 
-  // Sample dashboard data
+  // Sample dashboard data with realistic medical e-commerce data
   const dashboardData = {
     overview: {
       totalRevenue: 2450000,
@@ -92,7 +92,8 @@ const Dashboard = () => {
         status: 'completed',
         items: 3,
         time: '2 mins ago',
-        paymentMethod: 'UPI'
+        paymentMethod: 'UPI',
+        avatar: 'RK'
       },
       {
         id: 'ORD-2024-002',
@@ -101,7 +102,8 @@ const Dashboard = () => {
         status: 'processing',
         items: 5,
         time: '5 mins ago',
-        paymentMethod: 'Credit Card'
+        paymentMethod: 'Credit Card',
+        avatar: 'PS'
       },
       {
         id: 'ORD-2024-003',
@@ -110,7 +112,8 @@ const Dashboard = () => {
         status: 'pending',
         items: 2,
         time: '8 mins ago',
-        paymentMethod: 'Net Banking'
+        paymentMethod: 'Net Banking',
+        avatar: 'AP'
       },
       {
         id: 'ORD-2024-004',
@@ -119,7 +122,8 @@ const Dashboard = () => {
         status: 'shipped',
         items: 4,
         time: '12 mins ago',
-        paymentMethod: 'Wallet'
+        paymentMethod: 'Wallet',
+        avatar: 'SR'
       }
     ],
     topProducts: [
@@ -130,7 +134,8 @@ const Dashboard = () => {
         sales: 2500,
         revenue: 125000,
         growth: 15.2,
-        stock: 850
+        stock: 850,
+        image: '💊'
       },
       {
         id: 2,
@@ -139,7 +144,8 @@ const Dashboard = () => {
         sales: 1960,
         revenue: 98000,
         growth: 22.8,
-        stock: 420
+        stock: 420,
+        image: '🧴'
       },
       {
         id: 3,
@@ -148,7 +154,8 @@ const Dashboard = () => {
         sales: 175,
         revenue: 87500,
         growth: -5.3,
-        stock: 65
+        stock: 65,
+        image: '🩺'
       },
       {
         id: 4,
@@ -157,7 +164,8 @@ const Dashboard = () => {
         sales: 1524,
         revenue: 76200,
         growth: 8.7,
-        stock: 1200
+        stock: 1200,
+        image: '🧴'
       }
     ],
     alerts: [
@@ -167,7 +175,8 @@ const Dashboard = () => {
         title: 'Low Stock Alert',
         message: '15 products are running low on stock',
         severity: 'warning',
-        time: '10 mins ago'
+        time: '10 mins ago',
+        count: 15
       },
       {
         id: 2,
@@ -175,15 +184,17 @@ const Dashboard = () => {
         title: 'High Order Volume',
         message: 'Order volume increased by 25% today',
         severity: 'info',
-        time: '30 mins ago'
+        time: '30 mins ago',
+        count: 25
       },
       {
         id: 3,
         type: 'payment',
-        title: 'Payment Failed',
+        title: 'Payment Issues',
         message: '3 payments failed in the last hour',
         severity: 'error',
-        time: '45 mins ago'
+        time: '45 mins ago',
+        count: 3
       },
       {
         id: 4,
@@ -191,7 +202,8 @@ const Dashboard = () => {
         title: 'New Reviews',
         message: '12 new customer reviews received',
         severity: 'success',
-        time: '1 hour ago'
+        time: '1 hour ago',
+        count: 12
       }
     ],
     salesChart: {
@@ -199,23 +211,23 @@ const Dashboard = () => {
       data: [45000, 52000, 48000, 61000, 55000, 67000, 59000]
     },
     categoryDistribution: [
-      { name: 'OTC Medicines', value: 35, color: '#3B82F6' },
-      { name: 'Prescription', value: 25, color: '#10B981' },
-      { name: 'Vitamins', value: 20, color: '#F59E0B' },
-      { name: 'Personal Care', value: 12, color: '#EF4444' },
-      { name: 'Medical Devices', value: 8, color: '#8B5CF6' }
+      { name: 'OTC Medicines', value: 35, color: '#3B82F6', amount: 857500 },
+      { name: 'Prescription', value: 25, color: '#10B981', amount: 612500 },
+      { name: 'Vitamins', value: 20, color: '#F59E0B', amount: 490000 },
+      { name: 'Personal Care', value: 12, color: '#EF4444', amount: 294000 },
+      { name: 'Medical Devices', value: 8, color: '#8B5CF6', amount: 196000 }
     ],
     deviceStats: [
-      { device: 'Mobile', percentage: 65, users: 10023 },
-      { device: 'Desktop', percentage: 28, users: 4312 },
-      { device: 'Tablet', percentage: 7, users: 1078 }
+      { device: 'Mobile', percentage: 65, users: 10023, icon: Smartphone },
+      { device: 'Desktop', percentage: 28, users: 4312, icon: Monitor },
+      { device: 'Tablet', percentage: 7, users: 1078, icon: Tablet }
     ],
     topLocations: [
-      { city: 'Mumbai', orders: 2188, revenue: 612500 },
-      { city: 'Delhi', orders: 1750, revenue: 490000 },
-      { city: 'Bangalore', orders: 1313, revenue: 367500 },
-      { city: 'Chennai', orders: 875, revenue: 245000 },
-      { city: 'Hyderabad', orders: 788, revenue: 220500 }
+      { city: 'Mumbai', orders: 2188, revenue: 612500, growth: 12.5 },
+      { city: 'Delhi', orders: 1750, revenue: 490000, growth: 8.3 },
+      { city: 'Bangalore', orders: 1313, revenue: 367500, growth: 15.2 },
+      { city: 'Chennai', orders: 875, revenue: 245000, growth: 5.8 },
+      { city: 'Hyderabad', orders: 788, revenue: 220500, growth: 9.1 }
     ]
   };
 
@@ -234,165 +246,140 @@ const Dashboard = () => {
     setRefreshing(false);
   };
 
-  // Main metrics for the top cards
-  const mainMetrics = [
-    {
-      key: 'revenue',
-      title: 'Total Revenue',
-      value: formatCurrency(dashboardData.overview.totalRevenue),
-      icon: DollarSign,
-      color: 'green',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.overview.revenueGrowth}%`
-      },
-      subtitle: 'This month'
-    },
-    {
-      key: 'orders',
-      title: 'Total Orders',
-      value: dashboardData.overview.totalOrders.toLocaleString(),
-      icon: ShoppingCart,
-      color: 'blue',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.overview.orderGrowth}%`
-      },
-      subtitle: 'This month'
-    },
-    {
-      key: 'customers',
-      title: 'Total Customers',
-      value: dashboardData.overview.totalCustomers.toLocaleString(),
-      icon: Users,
-      color: 'purple',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.overview.customerGrowth}%`
-      },
-      subtitle: 'Active users'
-    },
-    {
-      key: 'products',
-      title: 'Total Products',
-      value: dashboardData.overview.totalProducts.toLocaleString(),
-      icon: Package,
-      color: 'orange',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.overview.productGrowth}%`
-      },
-      subtitle: 'In catalog'
-    }
-  ];
+  // Loading State Component
+  const LoadingState = ({ count = 4 }) => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {[...Array(count)].map((_, i) => (
+          <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 animate-pulse">
+            <div className="flex items-center justify-between">
+              <div className="space-y-2">
+                <div className="h-4 bg-gray-200 rounded w-24"></div>
+                <div className="h-8 bg-gray-200 rounded w-16"></div>
+                <div className="h-3 bg-gray-200 rounded w-12"></div>
+              </div>
+              <div className="w-12 h-12 bg-gray-200 rounded-lg"></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 animate-pulse">
+          <div className="h-6 bg-gray-200 rounded w-32 mb-4"></div>
+          <div className="h-64 bg-gray-200 rounded"></div>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 animate-pulse">
+          <div className="h-6 bg-gray-200 rounded w-32 mb-4"></div>
+          <div className="space-y-4">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="h-16 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
-  // Today's performance metrics
-  const todayMetrics = [
-    {
-      key: 'today-revenue',
-      title: "Today's Revenue",
-      value: formatCurrency(dashboardData.todayStats.revenue),
-      icon: DollarSign,
-      color: 'green',
-      trend: {
-        direction: dashboardData.todayStats.revenueChange > 0 ? 'up' : 'down',
-        value: `${dashboardData.todayStats.revenueChange > 0 ? '+' : ''}${dashboardData.todayStats.revenueChange}%`
-      }
-    },
-    {
-      key: 'today-orders',
-      title: "Today's Orders",
-      value: dashboardData.todayStats.orders.toString(),
-      icon: ShoppingCart,
-      color: 'blue',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.todayStats.ordersChange}%`
-      }
-    },
-    {
-      key: 'today-visitors',
-      title: "Today's Visitors",
-      value: dashboardData.todayStats.visitors.toLocaleString(),
-      icon: Users,
-      color: 'purple',
-      trend: {
-        direction: dashboardData.todayStats.visitorsChange > 0 ? 'up' : 'down',
-        value: `${dashboardData.todayStats.visitorsChange}%`
-      }
-    },
-    {
-      key: 'new-customers',
-      title: 'New Customers',
-      value: dashboardData.todayStats.newCustomers.toString(),
-      icon: Users,
-      color: 'orange',
-      trend: {
-        direction: 'up',
-        value: `+${dashboardData.todayStats.customersChange}%`
-      }
-    }
-  ];
+  // Status Badge Component
+  const StatusBadge = ({ status, variant = 'default' }) => {
+    const getStatusColor = (status, variant) => {
+      const colorMaps = {
+        default: {
+          completed: 'bg-green-100 text-green-800 border-green-200',
+          processing: 'bg-blue-100 text-blue-800 border-blue-200',
+          pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+          shipped: 'bg-purple-100 text-purple-800 border-purple-200',
+          cancelled: 'bg-red-100 text-red-800 border-red-200'
+        }
+      };
+      return colorMaps[variant]?.[status] || 'bg-gray-100 text-gray-800 border-gray-200';
+    };
 
-  // Additional KPI metrics
-  const kpiMetrics = [
-    {
-      key: 'aov',
-      title: 'Avg Order Value',
-      value: formatCurrency(dashboardData.overview.avgOrderValue),
-      icon: Target,
-      color: 'blue',
-      trend: {
-        direction: 'up',
-        value: '+3.8%'
-      }
-    },
-    {
-      key: 'conversion',
-      title: 'Conversion Rate',
-      value: `${dashboardData.overview.conversionRate}%`,
-      icon: TrendingUp,
-      color: 'green'
-    },
-    {
-      key: 'satisfaction',
-      title: 'Customer Satisfaction',
-      value: `${dashboardData.overview.customerSatisfaction}/5`,
-      icon: Star,
-      color: 'yellow'
-    },
-    {
-      key: 'return-rate',
-      title: 'Return Rate',
-      value: `${dashboardData.overview.returnRate}%`,
-      icon: TrendingDown,
-      color: 'red'
-    }
-  ];
+    return (
+      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(status, variant)}`}>
+        {status.charAt(0).toUpperCase() + status.slice(1)}
+      </span>
+    );
+  };
+
+  // Metric Card Component
+  const MetricCard = ({ title, value, icon: Icon, color, trend, subtitle }) => {
+    const colorClasses = {
+      blue: { bg: 'bg-blue-100', text: 'text-blue-600', trend: 'text-blue-600' },
+      green: { bg: 'bg-green-100', text: 'text-green-600', trend: 'text-green-600' },
+      purple: { bg: 'bg-purple-100', text: 'text-purple-600', trend: 'text-purple-600' },
+      orange: { bg: 'bg-orange-100', text: 'text-orange-600', trend: 'text-orange-600' },
+      red: { bg: 'bg-red-100', text: 'text-red-600', trend: 'text-red-600' },
+      yellow: { bg: 'bg-yellow-100', text: 'text-yellow-600', trend: 'text-yellow-600' }
+    };
+
+    const colors = colorClasses[color] || colorClasses.blue;
+
+    return (
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-all duration-200">
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <p className="text-sm font-medium text-gray-600 mb-1">{title}</p>
+            <p className="text-2xl font-bold text-gray-900 mb-2">{value}</p>
+            {subtitle && (
+              <p className="text-xs text-gray-500 mb-2">{subtitle}</p>
+            )}
+            {trend && (
+              <div className="flex items-center space-x-1">
+                {trend.direction === 'up' ? (
+                  <TrendingUp className={`w-3 h-3 ${colors.trend}`} />
+                ) : (
+                  <TrendingDown className={`w-3 h-3 ${colors.trend}`} />
+                )}
+                <span className={`text-xs font-medium ${colors.trend}`}>
+                  {trend.value}
+                </span>
+              </div>
+            )}
+          </div>
+          <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${colors.bg}`}>
+            <Icon className={`w-6 h-6 ${colors.text}`} />
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <LoadingState type="cards" count={4} />
-        <LoadingState type="grid" count={6} />
-        <LoadingState type="cards" count={3} />
+      <div className="p-6">
+        <LoadingState count={4} />
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      {/* Header Actions */}
+      {/* Enhanced Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Dashboard Overview</h2>
-          <p className="text-sm text-gray-600">Welcome back! Here's what's happening with your store today.</p>
+          <div className="flex items-center space-x-3">
+            <h1 className="text-3xl font-bold text-gray-900">
+              Good {currentTime.getHours() < 12 ? 'Morning' : currentTime.getHours() < 18 ? 'Afternoon' : 'Evening'}! 👋
+            </h1>
+            <div className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span className="text-sm text-green-600 font-medium">Live</span>
+            </div>
+          </div>
+          <p className="text-gray-600 mt-1">
+            Here's what's happening with your medical store today • {currentTime.toLocaleDateString('en-IN', { 
+              weekday: 'long', 
+              month: 'long', 
+              day: 'numeric' 
+            })}
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
           >
             <option value="today">Today</option>
             <option value="7days">Last 7 Days</option>
@@ -402,12 +389,12 @@ const Dashboard = () => {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="inline-flex items-center px-3 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
           </button>
-          <button className="inline-flex items-center px-3 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+          <button className="inline-flex items-center px-4 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
             <Download className="w-4 h-4 mr-2" />
             Export
           </button>
@@ -415,7 +402,52 @@ const Dashboard = () => {
       </div>
 
       {/* Main Metrics */}
-      <MetricsGrid metrics={mainMetrics} columns={4} />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <MetricCard
+          title="Total Revenue"
+          value={formatCurrency(dashboardData.overview.totalRevenue)}
+          icon={DollarSign}
+          color="green"
+          trend={{
+            direction: 'up',
+            value: `+${dashboardData.overview.revenueGrowth}%`
+          }}
+          subtitle="This month"
+        />
+        <MetricCard
+          title="Total Orders"
+          value={dashboardData.overview.totalOrders.toLocaleString()}
+          icon={ShoppingCart}
+          color="blue"
+          trend={{
+            direction: 'up',
+            value: `+${dashboardData.overview.orderGrowth}%`
+          }}
+          subtitle="This month"
+        />
+        <MetricCard
+          title="Total Customers"
+          value={dashboardData.overview.totalCustomers.toLocaleString()}
+          icon={Users}
+          color="purple"
+          trend={{
+            direction: 'up',
+            value: `+${dashboardData.overview.customerGrowth}%`
+          }}
+          subtitle="Active users"
+        />
+        <MetricCard
+          title="Total Products"
+          value={dashboardData.overview.totalProducts.toLocaleString()}
+          icon={Package}
+          color="orange"
+          trend={{
+            direction: 'up',
+            value: `+${dashboardData.overview.productGrowth}%`
+          }}
+          subtitle="In catalog"
+        />
+      </div>
 
       {/* Today's Performance */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -423,10 +455,51 @@ const Dashboard = () => {
           <h3 className="text-lg font-semibold text-gray-900">Today's Performance</h3>
           <div className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-sm text-gray-500">Live</span>
+            <span className="text-sm text-gray-500">Live Updates</span>
           </div>
         </div>
-        <MetricsGrid metrics={todayMetrics} columns={4} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <MetricCard
+            title="Today's Revenue"
+            value={formatCurrency(dashboardData.todayStats.revenue)}
+            icon={DollarSign}
+            color="green"
+            trend={{
+              direction: dashboardData.todayStats.revenueChange > 0 ? 'up' : 'down',
+              value: `${dashboardData.todayStats.revenueChange > 0 ? '+' : ''}${dashboardData.todayStats.revenueChange}%`
+            }}
+          />
+          <MetricCard
+            title="Today's Orders"
+            value={dashboardData.todayStats.orders.toString()}
+            icon={ShoppingCart}
+            color="blue"
+            trend={{
+              direction: 'up',
+              value: `+${dashboardData.todayStats.ordersChange}%`
+            }}
+          />
+          <MetricCard
+            title="Today's Visitors"
+            value={dashboardData.todayStats.visitors.toLocaleString()}
+            icon={Users}
+            color="purple"
+            trend={{
+              direction: dashboardData.todayStats.visitorsChange > 0 ? 'up' : 'down',
+              value: `${dashboardData.todayStats.visitorsChange}%`
+            }}
+          />
+          <MetricCard
+            title="New Customers"
+            value={dashboardData.todayStats.newCustomers.toString()}
+            icon={Users}
+            color="orange"
+            trend={{
+              direction: 'up',
+              value: `+${dashboardData.todayStats.customersChange}%`
+            }}
+          />
+        </div>
       </div>
 
       {/* Charts and Analytics Row */}
@@ -476,7 +549,10 @@ const Dashboard = () => {
                     className="w-4 h-4 rounded-full"
                     style={{ backgroundColor: category.color }}
                   ></div>
-                  <span className="text-sm font-medium text-gray-900">{category.name}</span>
+                  <div>
+                    <span className="text-sm font-medium text-gray-900">{category.name}</span>
+                    <p className="text-xs text-gray-500">{formatCurrency(category.amount)}</p>
+                  </div>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="w-24 bg-gray-200 rounded-full h-2">
@@ -501,7 +577,36 @@ const Dashboard = () => {
       {/* KPI Metrics */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-6">Key Performance Indicators</h3>
-        <MetricsGrid metrics={kpiMetrics} columns={4} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <MetricCard
+            title="Avg Order Value"
+            value={formatCurrency(dashboardData.overview.avgOrderValue)}
+            icon={Target}
+            color="blue"
+            trend={{
+              direction: 'up',
+              value: '+3.8%'
+            }}
+          />
+          <MetricCard
+            title="Conversion Rate"
+            value={`${dashboardData.overview.conversionRate}%`}
+            icon={TrendingUp}
+            color="green"
+          />
+          <MetricCard
+            title="Customer Satisfaction"
+            value={`${dashboardData.overview.customerSatisfaction}/5`}
+            icon={Star}
+            color="yellow"
+          />
+          <MetricCard
+            title="Return Rate"
+            value={`${dashboardData.overview.returnRate}%`}
+            icon={TrendingDown}
+            color="red"
+          />
+        </div>
       </div>
 
       {/* Recent Orders and Top Products */}
@@ -510,8 +615,9 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-gray-900">Recent Orders</h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-              View All
+            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center space-x-1">
+              <span>View All</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
           
@@ -519,8 +625,8 @@ const Dashboard = () => {
             {dashboardData.recentOrders.map((order) => (
               <div key={order.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                 <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                    <ShoppingCart className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    {order.avatar}
                   </div>
                   <div>
                     <div className="flex items-center space-x-2">
@@ -545,8 +651,9 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-gray-900">Top Products</h3>
-            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-              View All
+            <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center space-x-1">
+              <span>View All</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
           
@@ -554,8 +661,8 @@ const Dashboard = () => {
             {dashboardData.topProducts.map((product, index) => (
               <div key={product.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                 <div className="flex items-center space-x-4">
-                  <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm font-bold">#{index + 1}</span>
+                  <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-2xl">
+                    {product.image}
                   </div>
                   <div>
                     <div className="font-medium text-gray-900">{product.name}</div>
@@ -588,8 +695,7 @@ const Dashboard = () => {
           
           <div className="space-y-4">
             {dashboardData.deviceStats.map((device, index) => {
-              const DeviceIcon = device.device === 'Mobile' ? Smartphone : 
-                               device.device === 'Desktop' ? Monitor : Tablet;
+              const DeviceIcon = device.icon;
               return (
                 <div key={index} className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
@@ -634,7 +740,10 @@ const Dashboard = () => {
                 </div>
                 <div className="text-right">
                   <div className="font-bold text-gray-900">{formatCurrency(location.revenue)}</div>
-                  <div className="text-sm text-gray-600">{location.orders} orders</div>
+                  <div className="flex items-center space-x-1 text-sm">
+                    <span className="text-gray-600">{location.orders} orders</span>
+                    <span className="text-green-600 font-medium">+{location.growth}%</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -646,8 +755,9 @@ const Dashboard = () => {
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-semibold text-gray-900">Recent Alerts</h3>
-          <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-            View All Alerts
+          <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center space-x-1">
+            <span>View All Alerts</span>
+            <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
         
@@ -676,13 +786,16 @@ const Dashboard = () => {
             const AlertIcon = getAlertIcon(alert.type);
 
             return (
-              <div key={alert.id} className={`p-4 rounded-lg border ${getAlertColor(alert.severity)}`}>
+              <div key={alert.id} className={`p-4 rounded-lg border ${getAlertColor(alert.severity)} hover:shadow-md transition-shadow cursor-pointer`}>
                 <div className="flex items-start space-x-3">
                   <AlertIcon className="w-5 h-5 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm">{alert.title}</h4>
-                    <p className="text-sm opacity-90 mt-1">{alert.message}</p>
-                    <p className="text-xs opacity-75 mt-2">{alert.time}</p>
+                    <div className="flex items-center justify-between mb-1">
+                      <h4 className="font-medium text-sm">{alert.title}</h4>
+                      <span className="text-lg font-bold">{alert.count}</span>
+                    </div>
+                    <p className="text-sm opacity-90 mb-2">{alert.message}</p>
+                    <p className="text-xs opacity-75">{alert.time}</p>
                   </div>
                 </div>
               </div>
@@ -692,26 +805,26 @@ const Dashboard = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-lg p-6 text-white">
+      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-lg p-6 text-white">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
           <div className="mb-4 md:mb-0">
             <h3 className="text-xl font-bold mb-2">Quick Actions</h3>
-            <p className="text-blue-100">Manage your store efficiently with these shortcuts</p>
+            <p className="text-blue-100">Manage your medical store efficiently with these shortcuts</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors backdrop-blur-sm">
               <Package className="w-4 h-4 mr-2" />
               Add Product
             </button>
-            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors backdrop-blur-sm">
               <Users className="w-4 h-4 mr-2" />
               View Customers
             </button>
-            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors backdrop-blur-sm">
               <BarChart3 className="w-4 h-4 mr-2" />
               View Reports
             </button>
-            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+            <button className="inline-flex items-center px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors backdrop-blur-sm">
               <Settings className="w-4 h-4 mr-2" />
               Settings
             </button>
