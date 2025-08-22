@@ -453,7 +453,7 @@ const Refunds = () => {
         actions={headerActions}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <StatsCard title="Total Refunds" value={stats.total} icon={ArrowDownLeft} color="blue" />
         <StatsCard title="Completed" value={stats.completed} icon={CheckCircle} color="green" />
         <StatsCard title="Pending" value={stats.pending} icon={Clock} color="yellow" />

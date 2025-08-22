@@ -558,7 +558,7 @@ const PaymentGateway = () => {
         actions={headerActions}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatsCard title="Active Gateways" value={stats.activeGateways} icon={CreditCard} color="green" />
         <StatsCard title="Monthly Volume" value={formatCurrency(stats.totalVolume)} icon={DollarSign} color="blue" />
         <StatsCard title="Transactions" value={stats.totalTransactions.toLocaleString()} icon={Activity} color="purple" />
